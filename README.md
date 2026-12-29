@@ -2,6 +2,8 @@
 
 **Metal Slug 2, rebuilt from its own ROM as a native PC game.**
 
+![Mission 3 in the wide picture: Marco jumps between two tanks on the train](docs/images/widescreen.png)
+
 Welcome! MS2EX plays the arcade game *Metal Slug 2* without an emulator. Its program has been translated, routine by routine, from
 the original machine code to C++, and so has the program of its sound chip. What you play is the original game: the same enemies at
 the same moments, the same scores, the same music, even the same slowdown when the screen is full of explosions.
@@ -15,8 +17,30 @@ On top of that come a few things the arcade machine never had. They are all off 
 - **Mods:** change values, texts, colours, pictures, sounds and rules with a text file.
 - **Mission select:** start with any of the six missions.
 
-> **You need your own copy of the game.** This repository contains no ROM files, pictures or sounds of Metal Slug 2, and we cannot
-> help you find them.
+> **You need your own copy of the game.** This repository contains no ROM files, graphics or sounds of Metal Slug 2, only the screenshots
+> on this page, and we cannot help you find them.
+
+## Screenshots
+
+The same moment as on the arcade machine and in the wide picture (**F9**):
+
+| Arcade | Wide |
+| :---: | :---: |
+| <img src="docs/images/compare-original.png" alt="Mission 1 as on the arcade machine, with black sides" width="400"> | <img src="docs/images/compare-wide.png" alt="The same moment in the wide picture, with more of the desert and the market" width="400"> |
+
+All six missions fill the window:
+
+| | |
+| :---: | :---: |
+| <img src="docs/images/mission-1.png" alt="Mission 1: the three towers fire rockets" width="400"><br>Mission 1 | <img src="docs/images/mission-2.png" alt="Mission 2: a fight at the ruins by night" width="400"><br>Mission 2 |
+| <img src="docs/images/mission-3.png" alt="Mission 3: a boat under the railway bridge fires rockets" width="400"><br>Mission 3 | <img src="docs/images/mission-4.png" alt="Mission 4: an explosion in the market street" width="400"><br>Mission 4 |
+| <img src="docs/images/mission-5.png" alt="Mission 5: helicopter and soldiers in the city" width="400"><br>Mission 5 | <img src="docs/images/mission-6.png" alt="Mission 6: rockets rise from the icy water" width="400"><br>Mission 6 |
+
+The menus lie over the game, which waits behind them:
+
+| Missions (**F2**) | Mods (**F4**) | Online (**F8**) |
+| :---: | :---: | :---: |
+| <img src="docs/images/menu-missions.png" alt="The mission menu over the title" width="270"> | <img src="docs/images/menu-mods.png" alt="The mod menu with double jump and Marco in purple switched on" width="270"> | <img src="docs/images/menu-online.png" alt="The online menu: host a game, join a game" width="270"> |
 
 ## Get started
 
@@ -126,7 +150,8 @@ If you would like to work on the code:
 ## License
 
 The code and documents of MS2EX are free to use, change and share under the [MIT License](LICENSE). It covers only what its contributors
-have made. It gives no rights to *Metal Slug 2* itself. SDL3, which the build downloads, has its own
+have made. It gives no rights to *Metal Slug 2* itself, and it does not cover the screenshots in `docs/images`, which show the game's
+graphics. SDL3, which the build downloads, has its own
 [license](https://github.com/libsdl-org/SDL/blob/main/LICENSE.txt).
 
 MS2EX is a fan project. It is not made, supported or approved by SNK. *Metal Slug* and *Neo Geo* are trademarks of SNK CORPORATION, and

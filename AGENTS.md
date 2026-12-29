@@ -25,7 +25,7 @@ Welcome to the **MS2EX** codebase. This document defines the engineering princip
      4. Unit tests in [`tools/recomp_tests.cpp`](tools/recomp_tests.cpp) or [`tools/stage/`](tools/stage/) and CLI exposure in [`tools/recomp_probe.cpp`](tools/recomp_probe.cpp) when used by reference checks.
 
 3. **Strict BYO-ROM Policy (No Copyrighted Assets):**
-   - **Never** commit, track, or stage files in `ROM/` or `build/` or any binary ROM/capture formats (`*.zip`, `*.p1`, `*.sp2`, `*.s1`, `*.c1`–`*.c4`, `*.m1`, `*.v1`–`*.v2`, `*.bin`, `*.bmp`, `*.png`).
+   - **Never** commit, track, or stage files in `ROM/` or `build/` or any binary ROM/capture formats (`*.zip`, `*.p1`, `*.sp2`, `*.s1`, `*.c1`–`*.c4`, `*.m1`, `*.v1`–`*.v2`, `*.bin`, `*.bmp`, `*.png`). The only exceptions are the README's screenshots in `docs/images/`.
    - Always run `git status` before finishing a task to verify no binary assets or temporary captures exist outside ignored directories.
 
 4. **Silent Automated Work:**

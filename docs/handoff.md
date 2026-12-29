@@ -20,6 +20,8 @@ coverage. Neither is assigned as an active bug.
 - **Menus** (missions, mods, online): the letters keep their dark edge (pixel value 7 of the cartridge's fix tiles), which had been filled with the text's colour. They are drawn on a
   layer over any picture (`draw_layer`, `SmoothDisplay::show_menu`), so that the wide and the smooth display go on behind them. Before, an open menu brought back the original's
   picture, stretched to the window.
+- **Screenshots** for the README are in `docs/images/`: pictures of `play_scripts wide` (seed 1), each pixel enlarged four times. They are the only pictures of the game that belong
+  in the repository.
 
 ### Completed 2026-12-30: the wide picture (M7)
 

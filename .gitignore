@@ -100,5 +100,6 @@ tests/
 
 # Pictures and sounds, which mods take from the ROM set
 *.png
+!docs/images/*.png
 *.bmp
 *.wav
