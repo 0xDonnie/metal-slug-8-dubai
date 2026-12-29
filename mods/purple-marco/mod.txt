@@ -1,0 +1,7 @@
+name = Marco in purple
+author = MS2EX
+version = 1
+about = Turns the colours of player 1. Shows how to recolour without drawing anything.
+
+# Only his clothes: colours 5 to 7 and 12 to 13 of 16. `palette 0x376 hue = 220` would turn all of them, his skin included.
+palette 0x376 colour 12 = #7A30C8, #48107A

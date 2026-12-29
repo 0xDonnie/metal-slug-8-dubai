@@ -1,0 +1,295 @@
+#include "mslug2/video/moving_picture.h"
+
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <cstdlib>
+#include <cstring>
+
+namespace mslug2::video {
+
+namespace {
+
+constexpr std::uint32_t kOpaque = 0xFF000000U;
+constexpr int kMaxScale = 8;
+
+// Cells of the game's fix layer: solid black, which covers the outer columns and is a finished wipe, and the steps of a wipe.
+constexpr std::uint16_t kBlackCell = 0x0000U, kFirstWipeCell = 0x04E0U, kLastWipeCell = 0x04E8U;
+constexpr bool is_wipe(std::uint16_t cell) { return cell == kBlackCell || (cell >= kFirstWipeCell && cell <= kLastWipeCell); }
+
+}  // namespace
+
+void MovingPicture::clear() {
+    spans_.clear();
+    has_fix_.fill(false);
+    strips_ = 0U;
+    column_count_ = 0U;
+    only_wide_.fill(false);
+    of_plane_.fill(false);
+    scenery_.fill({});
+    anything_.fill({});
+    ends_.fill({});
+}
+
+std::uint32_t MovingPicture::color(std::uint16_t index, std::uint16_t word, bool shadow) {
+    auto& known = colors_[index];
+    const std::uint32_t source = 0x10000U | word | (shadow ? 0x20000U : 0U);
+    if (known.source != source) known = {source, palette_word_to_rgb(word, shadow) | kOpaque};
+    return known.rgb;
+}
+
+void MovingPicture::add_line(const ReferenceRenderer& renderer, const LspcState& state, std::span<const std::uint16_t> palette,
+                             hal::TileSource& tiles, int line) {
+    LineSpans found;
+    LineIndices fix;
+    if (column_count_ != 0U) add_spans(found, ReferenceRenderer::read_columns(state, tiles, line, std::span(columns_).first(column_count_), found), 0U, state, palette, line);
+    add_spans(found, renderer.read_line(state, tiles, line, found, fix, wide_), 0U, state, palette, line);
+    if (line < kFirstVisibleLine || line >= kVblankLine) return;
+    const auto row = static_cast<std::size_t>(line - kFirstVisibleLine);
+    backdrop_[row] = palette_word_to_rgb(palette[kBackdropColor], state.shadow) | kOpaque;
+    for (std::size_t x = 0U; x < fix.size(); ++x) {
+        fix_[row][x] = fix[x] != 0U ? color(fix[x], palette[fix[x]], state.shadow) : 0U;
+        has_fix_[row] = has_fix_[row] || fix[x] != 0U;
+    }
+    for (const std::size_t right : {0U, 1U}) {
+        const auto cell = [&](std::size_t from_edge) { return state.vram[0x7000U + (right != 0U ? 39U - from_edge : from_edge) * 32U + (static_cast<std::size_t>(line) >> 3U)]; };
+        auto& side = sides_[row][right];
+        const auto outer = std::span(fix_[row]).subspan(right != 0U ? 39U * 8U : 0U, 8U);
+        side = {cell(0U) == kBlackCell || std::all_of(outer.begin(), outer.end(), [](std::uint32_t pixel) { return pixel == kOpaque; }), {}};
+        if (side.covered && is_wipe(cell(1U))) std::copy_n(fix_[row].begin() + (right != 0U ? 38 * 8 : 8), 8, side.pixels.begin());
+    }
+}
+
+void MovingPicture::add_spans(const LineSpans& found, std::size_t count, std::size_t first_place, const LspcState& state,
+                              std::span<const std::uint16_t> palette, int line) {
+    for (std::size_t i = 0U; i < count; ++i) {
+        const auto& from = found[i];
+        if (first_place != 0U && from.sprite > strips_) continue;
+        // The chip shows sprite 0 once more, wherever it is. That was never meant to be seen.
+        if (wide_ && first_place == 0U && from.sprite == kSpritesPerScreen && (from.x <= -16 || from.x >= kScreenWidth)) continue;
+        auto& span = spans_.emplace_back();
+        span.sprite = static_cast<std::uint16_t>(first_place + from.sprite);
+        span.x = first_place != 0U ? static_cast<std::int16_t>(places_[span.sprite].x + from.x) : from.x;
+        span.line = static_cast<std::int16_t>(line - kFirstVisibleLine);
+        span.opaque = from.opaque;
+        if (wide_ && span.line >= 0 && span.line < kScreenHeight) {
+            const auto row = static_cast<std::size_t>(span.line);
+            see(anything_[row], span.x, from.opaque);
+            if (first_place == 0U && of_plane_[from.sprite]) see(scenery_[row], span.x, from.opaque);
+        }
+        for (unsigned left = from.opaque; left != 0U; left &= left - 1U) {
+            const auto pixel = static_cast<std::size_t>(std::countr_zero(left));
+            span.pixels[pixel] = color(from.colors[pixel], palette[from.colors[pixel]], state.shadow);
+        }
+    }
+}
+
+void MovingPicture::see(SceneryLine& seen, int x, unsigned opaque) {
+    int at = x + kWideLeft;
+    if (at < 0) {
+        if (at <= -16) return;
+        opaque >>= -at;
+        at = 0;
+    }
+    const auto word = static_cast<std::size_t>(at) / 64U;
+    const int bit = at % 64;
+    if (word >= seen.size()) return;
+    seen[word] |= std::uint64_t{opaque} << bit;
+    if (bit > 48 && word + 1U < seen.size()) seen[word + 1U] |= std::uint64_t{opaque} >> (64 - bit);
+}
+
+// The scenery ends where a column of a scroll plane ends and the planes cover many lines less than anywhere in the original's
+// picture. Some stages have such holes on purpose, but then they have them inside of the picture as well, or a large sprite stands
+// in front: at an end the backdrop can be seen. Only when it comes into view, though; later somebody may stand there.
+// If the planes leave a part of the picture open from top to bottom, they are not its background. Sprites may be: the title has
+// its letters on a plane, before a background of sprites.
+void MovingPicture::find_ends(const MovingPicture* before) {
+    constexpr int kLines = 56, kVisibleLines = 24;
+    using Lines = std::array<std::uint16_t, static_cast<std::size_t>(kSeen)>;
+    const auto count = [](const auto& rows, Lines& lines) {     // returns the least in the original's picture
+        lines.fill(0U);
+        for (const auto& row : rows)
+            for (std::size_t i = 0U; i < lines.size(); ++i) lines[i] = static_cast<std::uint16_t>(lines[i] + (row[i / 64U] >> (i % 64U) & 1U));
+        return static_cast<int>(*std::min_element(lines.begin() + kWideLeft + 8, lines.end() - kWideRight - 8));
+    };
+    Lines covered, with_sprites;
+    int least = count(scenery_, covered);
+    const int least_with_sprites = count(anything_, with_sprites);
+    const bool planes = least >= kLines;
+    if (!planes) {
+        covered = with_sprites;
+        least = least_with_sprites;
+    }
+    for (const std::size_t right : {0U, 1U}) {
+        for (int away = -8; away < (right != 0U ? kWideRight : kWideLeft) && ends_[right].place < 0; ++away) {      // from the original's edge
+            const int at = right != 0U ? kWideLeft + kScreenWidth + away : kWideLeft - 1 - away;
+            if (covered[static_cast<std::size_t>(at)] + kLines > least) continue;
+            const int x = right != 0U ? kScreenWidth + away : -away;
+            const bool visible = with_sprites[static_cast<std::size_t>(at)] + kVisibleLines <= least_with_sprites;
+            const auto was_there = [&](std::size_t place) { return before != nullptr && before->ends_[right].place == static_cast<int>(place) && std::abs(before->ends_[right].x - x) <= 32; };
+            for (std::size_t place = 0U; place < static_cast<std::size_t>(kSpritesPerScreen); ++place)
+                if ((of_plane_[place] || !planes) && places_[place].rows != 0U && places_[place].x + (right != 0U ? 16 : 0) == x && (visible || was_there(place))) {
+                    ends_[right] = {static_cast<std::int16_t>(x), static_cast<std::int16_t>(place)};
+                    break;
+                }
+        }
+    }
+}
+
+void MovingPicture::set_strips(const LspcState& state, std::span<const std::uint16_t> behind, std::span<const std::int16_t> left_edges) {
+    strips_ = std::min({behind.size(), left_edges.size(), static_cast<std::size_t>(kStrips)});
+    std::copy_n(behind.begin(), strips_, behind_.begin());
+    for (std::size_t i = 0U; i < strips_; ++i) {
+        const auto sprite = i + 1U;
+        const auto scb3 = state.vram[0x8200U + sprite];
+        const int y = (0x200 - (scb3 >> 7U)) & 0x1FF;
+        places_[static_cast<std::size_t>(kPlaces) + i] = {left_edges[i], static_cast<std::int16_t>(y >= 0x100 ? y - 0x200 : y), static_cast<std::uint16_t>(scb3 & 0x3FU),
+            static_cast<std::uint16_t>(state.vram[0x8000U + sprite] & 0x0FFFU), state.vram[sprite * 64U], state.vram[sprite * 64U + 1U], static_cast<std::uint16_t>(static_cast<std::size_t>(kPlaces) + i)};
+    }
+}
+
+void MovingPicture::add_strips(const ReferenceRenderer& renderer, const LspcState& state, std::span<const std::uint16_t> palette, hal::TileSource& tiles, int line) {
+    LineSpans found;
+    LineIndices fix;
+    add_spans(found, renderer.read_line(state, tiles, line, found, fix, true), static_cast<std::size_t>(kPlaces) - 1U, state, palette, line);
+}
+
+void MovingPicture::sort(const MovingPicture* before) {
+    begins_.fill(0U);
+    for (const auto& span : spans_) ++begins_[span.sprite + 1U];
+    for (std::size_t i = 1U; i < begins_.size(); ++i) begins_[i] += begins_[i - 1U];
+    order_.resize(spans_.size());
+    auto next = begins_;
+    for (std::uint32_t i = 0U; i < spans_.size(); ++i) order_[next[spans_[i].sprite]++] = i;
+    if (wide_) find_ends(before);
+}
+
+void MovingPicture::read_places(const LspcState& state, std::span<const ReferenceRenderer::Column> planes) {
+    // Where the chip's 512 pixels go round.
+    const int right = kScreenWidth + (wide_ ? kWideRight : 0);
+    std::fill(places_.begin() + kPlaces, places_.end(), Place{});
+    Place place;
+    for (std::size_t sprite = 0U; sprite < static_cast<std::size_t>(kSpritesPerScreen); ++sprite) {
+        const auto scb2 = state.vram[0x8000U + sprite], scb3 = state.vram[0x8200U + sprite];
+        if ((scb3 & 0x40U) != 0U) {
+            const int x = (place.x + (place.shrink >> 8U & 0x0F) + 1) & 0x1FF;
+            place.x = static_cast<std::int16_t>(x >= right ? x - 0x200 : x);
+            place.shrink = static_cast<std::uint16_t>((scb2 & 0x0F00U) | (place.shrink & 0xFFU));
+        } else {
+            const int x = state.vram[0x8400U + sprite] >> 7U, y = (0x200 - (scb3 >> 7U)) & 0x1FF;
+            place.x = static_cast<std::int16_t>(x >= right ? x - 0x200 : x);
+            place.y = static_cast<std::int16_t>(y >= 0x100 ? y - 0x200 : y);
+            place.rows = scb3 & 0x3FU;
+            place.shrink = scb2 & 0x0FFFU;
+            place.chain = static_cast<std::uint16_t>(sprite);
+        }
+        place.tile = state.vram[sprite * 64U];
+        place.attribute = state.vram[sprite * 64U + 1U];
+        places_[sprite] = place;
+    }
+    places_[static_cast<std::size_t>(kSpritesPerScreen)] = places_[0];
+    for (const auto& column : planes) {
+        if (column.sprite >= kSpritesPerScreen) continue;
+        of_plane_[column.sprite] = true;
+        if (column.position_and_height == 0U || column_count_ == columns_.size()) continue;
+        columns_[column_count_++] = column;
+        only_wide_[column.sprite] = true;
+        const int y = (0x200 - (column.position_and_height >> 7U)) & 0x1FF;
+        places_[column.sprite].y = static_cast<std::int16_t>(y >= 0x100 ? y - 0x200 : y);
+        places_[column.sprite].rows = column.position_and_height & 0x3FU;
+    }
+}
+
+int MovingPicture::end_at(std::size_t right, const Moves& moves, int scale) const {
+    const auto& end = ends_[right];
+    return end.x * scale + static_cast<int>(std::floor(moves[static_cast<std::size_t>(end.place)].x * static_cast<float>(scale) + 0.5F));
+}
+
+MovingPicture::View MovingPicture::best_view(const Moves& moves, int width, int scale) const {
+    scale = std::clamp(scale, 1, kMaxScale);
+    // The original's picture stays whole, but for what its black columns cover.
+    int from = -kWideLeft * scale, to = (kScreenWidth + kWideRight) * scale;
+    if (ends_[0].place >= 0) from = std::clamp(end_at(0U, moves, scale), from, 8 * scale);
+    if (ends_[1].place >= 0) to = std::clamp(end_at(1U, moves, scale), (kScreenWidth - 8) * scale, to);
+    if (ends_[0].place >= 0 && ends_[1].place >= 0 && to - from <= kScreenWidth * scale && width > to - from)
+        return {(kScreenWidth * scale - width) / 2, width, true, true};
+    width = std::min(width, to - from);
+    return {std::clamp((kScreenWidth * scale - width) / 2, from, to - width), width, true};
+}
+
+void MovingPicture::draw(const Moves& moves, std::span<const Extra> extra, View view, int scale, int first, int last, std::span<std::uint32_t> out) const {
+    scale = std::clamp(scale, 1, kMaxScale);
+    view.wide = view.wide && wide_;
+    const bool continued = view.wide && view.continued && ends_[0].place >= 0 && ends_[1].place >= 0;
+    const auto width = static_cast<std::size_t>(view.width);
+    const auto draw_place = [&](std::size_t place) {
+        for (const auto& other : extra)
+            if (other.behind == place && other.other != nullptr) other.other->draw_sprite(other.sprite, other.move, view, scale, first, last, out);
+        draw_sprite(place, moves[place], view, scale, first, last, out);
+        if (!continued || place >= static_cast<std::size_t>(kPlaces)) return;
+        // Behind everything that is in front of them, so that a figure can still walk before them.
+        for (const std::size_t right : {0U, 1U}) {
+            if (places_[place].x + (right != 0U ? 16 : 0) != ends_[right].x || !(of_plane_[place] || ends_[right].place == static_cast<int>(place))) continue;
+            for (int away = 16; away < (right != 0U ? kWideRight : kWideLeft) + 16; away += 16)
+                draw_sprite(place, {moves[place].x + static_cast<float>(right != 0U ? away : -away), moves[place].y}, view, scale, first, last, out);
+        }
+    };
+    std::size_t strip = 0U;
+    const auto draw_strips = [&](std::size_t behind) {
+        for (; view.wide && strip < strips_ && behind_[strip] <= behind; ++strip) draw_place(static_cast<std::size_t>(kPlaces) + strip);
+    };
+    for (int y = first; y < last; ++y)
+        std::fill_n(out.begin() + static_cast<std::ptrdiff_t>(static_cast<std::size_t>(y - first) * width), width, backdrop_[static_cast<std::size_t>(y / scale)]);
+    for (std::size_t sprite = 0U; sprite < static_cast<std::size_t>(kPlaces); ++sprite) {
+        draw_strips(sprite);
+        if (view.wide || !only_wide_[sprite]) draw_place(sprite);
+    }
+    draw_strips(static_cast<std::size_t>(kPlaces));
+    // A view that goes beyond the scenery's end is black there.
+    for (const std::size_t right : {0U, 1U}) {
+        if (!view.wide || continued || ends_[right].place < 0) continue;
+        const int at = end_at(right, moves, scale);
+        const int from = right != 0U ? std::clamp(std::max(at, (kScreenWidth - 8) * scale) - view.left, 0, view.width) : 0;
+        const int to = right != 0U ? view.width : std::clamp(std::min(at, 8 * scale) - view.left, 0, view.width);
+        for (int y = first; y < last && from < to; ++y)
+            std::fill_n(out.begin() + static_cast<std::ptrdiff_t>(y - first) * static_cast<std::ptrdiff_t>(width) + from, to - from, kOpaque);
+    }
+    const int text = view.wide ? (view.width - kScreenWidth * scale) / 2 : -view.left;      // where it begins
+    const int left = -((text + scale - 1) / scale) - 1, right = (view.width - text) / scale + 1;
+    for (int y = first; y < last; ++y) {
+        const auto row = static_cast<std::size_t>(y / scale);
+        if (!has_fix_[row]) continue;
+        auto* const line = out.data() + static_cast<std::size_t>(y - first) * width;
+        for (int x = left; x < right; ++x) {
+            const auto& side = sides_[row][x < kScreenWidth / 2 ? 0U : 1U];
+            const bool outer = view.wide && (x < 8 || x >= kScreenWidth - 8);
+            const auto color = outer && side.covered ? side.pixels[static_cast<std::size_t>(x & 7)] : x >= 0 && x < kScreenWidth ? fix_[row][static_cast<std::size_t>(x)] : 0U;
+            const int x0 = std::max(text + x * scale, 0), x1 = std::min(text + (x + 1) * scale, view.width);
+            if (color != 0U && x0 < x1) std::fill_n(line + x0, x1 - x0, color);
+        }
+    }
+}
+
+void MovingPicture::draw_sprite(std::size_t sprite, Move move, View view, int scale, int first, int last, std::span<std::uint32_t> out) const {
+    if (begins_[sprite] == begins_[sprite + 1U]) return;
+    const int move_x = static_cast<int>(std::floor(move.x * static_cast<float>(scale) + 0.5F)) - view.left;     // the same way to both sides of 0
+    const int move_y = static_cast<int>(std::floor(move.y * static_cast<float>(scale) + 0.5F));
+    std::array<std::uint32_t, 16U * kMaxScale> wide;
+    for (auto at = begins_[sprite]; at < begins_[sprite + 1U]; ++at) {
+        const auto& span = spans_[order_[at]];
+        const int top = span.line * scale + move_y, from = std::max(top, first), to = std::min(top + scale, last);
+        if (from >= to) continue;
+        for (std::size_t pixel = 0U; pixel < 16U; ++pixel) std::fill_n(wide.begin() + static_cast<std::ptrdiff_t>(pixel) * scale, scale, span.pixels[pixel]);
+        const int left = span.x * scale + move_x;
+        for (unsigned opaque = span.opaque; opaque != 0U;) {        // run by run
+            const int begin = std::countr_zero(opaque), length = std::countr_one(opaque >> begin);
+            opaque &= ~(((1U << length) - 1U) << begin);
+            const int x0 = std::max(left + begin * scale, 0), x1 = std::min(left + (begin + length) * scale, view.width);
+            if (x0 >= x1) continue;
+            for (int y = from; y < to; ++y)
+                std::memcpy(out.data() + static_cast<std::ptrdiff_t>(y - first) * view.width + x0, wide.data() + (x0 - left), static_cast<std::size_t>(x1 - x0) * sizeof(std::uint32_t));
+        }
+    }
+}
+
+}  // namespace mslug2::video

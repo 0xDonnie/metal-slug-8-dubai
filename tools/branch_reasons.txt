@@ -1,0 +1,83 @@
+# Ways out of a branch that no run of the original took, that tools/prove_branches.py cannot prove impossible by itself, and the reason why they are
+# not taken, found by reading the code. `check_branches.py --why` prints how many of the missing ways have which reason.
+#
+# A line that begins with ":" is a reason. Under it: ways out as FROM>TO, or FIRST-LAST for all branches in a range, hexadecimal.
+# Put a way here only if the code shows it. If a run takes one after all, its line has no effect any more: a taken way is not looked up here.
+
+: power-on and interrupt code, which only whole sessions run: they compare it along the way that the arcade machine goes
+800-BA2 F5A>F5E FF0-FF0 1436>144A 1456>1464 146A>14E4 870D2-872EC
+# 0x10FDAE is the system ROM's request: 0 to start up, 1 for its own logo.
+8E7A2>8E7A6 8E7B0>8E7B4
+# The vertical blank interrupt's upload of the sprites, and its wait for the bank of the palette.
+7F9FE>7F9F6 7FA60>800EC 7FDAA>800EC 7FFD2>800DA 801B8>80842 80500>80842 8072A>80832 808D8>808D0
+# The memory card's calls of the system ROM return other codes only for a card that is taken out or damaged while it is read.
+: needs a memory card that fails while it is read or written
+869D8-869FA 86C42-86C42 86D2C-86D2C 86D66-86D6E 86DEC-86DEC
+
+: only with the developers' switches 0x10F000 and 0x10F001, which nothing but the developers' menu sets
+77FA0-77FA0 782EC-782EC 78330-783D6 8FA2C-8FA38 9B38A-9B38A 9B3A0-9B3A0 9B870-9B90C
+: only with the cabinet's switch 0xD00046, which the arcade board does not have
+2680>2684
+
+: no text and no number format of the ROM has such a character
+78CB8>78CD0 78D20>78D38 78DCC>78DEE 78DE2>78DE6 78F24>78F28 78F7A>78F98 78FBE>78FC2 78FBE>78FC6
+7997A>7998E 79AFA>79B14 79B0A>79B0E 79B86>79A1C 79BDC>79BE0 79C34>79C90 79C58>79C90 79C64>79C90 79C70>79C90 79C7C>79C90 79C88>79C90 79C92>79CA0
+
+# The heights that 0x97606 works out for a slope end inside its cell of 8 pixels: test surfaces_stay_in_their_cell in tools/stage/campaign.cpp.
+: a surface of the terrain never lies beyond its own cell
+97D04>97D08 97D14-97D42 97D82>97D86 97D92-97DC0 97FB2>97FB6 97FC2-97FC2 9800A>9800E 9801A-9801A
+
+# 0x34A44 copies the byte +0x8C of the parent and 0x34F7E says yes; then the same byte of the same parent is copied and tested again.
+: the same value was tested the same way just before
+340B0>34138 340FE>34138 3427E>34138 342CC>34138 34478>34138 344C6>34138 345A6>34138 345F4>34138 346D0>34138 3472E>34138
+# 0x77F98 clips the box at A0 to the picture before it calls 0x77CC0, its only caller, which clips the same box again.
+77CFE>77D88 77D06>77D88 77D20>77D88 77D28>77D88
+# 0x3F71A looks for the nearer of two players, but has the same player in A0 and A1.
+3F738>3F78A 3F76C>3F770 3F778>3F788 3F77E>3F782 3F798>3F79C
+# 0x7A022 read the same pointer and left if it was zero.
+7A044>7A062
+# The original subtracts the player's position from itself, so the distance is always 0.
+B6D96>B6D9A B6DA0>B6DA4
+# 0x34F7E answers from the byte +0x8C, which nothing changes between two of its calls.
+336B6>33CE2 3370E>33CE2 33836>33CE2 33878>33CE2 33950>33CE2 33992>33CE2 33A28>33CE2 33A6A>33CE2 33B26>33CE2 33C86>33CE2
+# 0x5DF48 leaves if there is no list at +0x70, and sets +0x87 if there is one: the way without a list behind it is never gone.
+5DFC8>5DFDC 5DFF0-5DFF0 5DFFC>5E056 5E062>5E066 5E06A-5E06A 5E08E-5E08E
+# +0x86 was compared with an even number from 0 to 16 just before.
+3BDF4>3BE54 3BE0A>3BE54
+# 0x9D9A2 has just stored that number at +0x74.
+9E11E>9E130 9E220>9E232
+# 0x77F98 returns a kind only together with the object that it found.
+48854>48874 489E0>489EC 48A12>48A1E
+# 0xA3D20 steps over the entry that 0xA3CE8 is just running, so it is not the end of the list.
+A3D46>A3D4E
+# 0xC9536 runs this only while that byte is 0 or 1.
+C9BEA>C9C00
+# +0x8B is 0 whenever 0x677CA and 0x67BEA return with the carry set.
+67802>6780C 67C22>67C5E
+
+: these speeds were set to constants just before, which the test never catches
+5A0E>5A12 5A20>5A24 B7BF0>B7BF4 B7C02>B7C06
+: the place in the list of high scores runs from 10 down to 1
+CBE20>CBE24 CBE28>CBE2C
+# 0x34BD2 returns 0 to 8, also through the table at 0x35A1A for an actor that looks the other way. These test for 12.
+: the direction to aim at is never below the horizon
+34C92>34C96 34C9C-34C9C 34CB8-34CB8 34CC2-34CC2
+# The switch at 0x5D7BA with the table at 0x5D79E: no code and no table names it. 0x5D712 has the shorter table at 0x5D6FE.
+: nothing in the ROM leads to it
+5D7CC-5D8F6
+
+: a number minus its own 64th cannot borrow
+119D0>119D4 119EC>119F0
+# 0x8C00 stores a byte extended to a word at +0x74, and these test its upper byte: 0 or -1.
+: the upper byte of a number that was just extended from a byte is never positive
+8C24>8C2C 8C46>8C4E
+
+# 0x0207EA returns a number from a list for the difficulty. No entry of the lists used here has it.
+: no difficulty list of the ROM has that number
+B2224>B2228 B223C>B2240 B2244-B2244 B22AA>B22AE
+
+# The index of the queue of sound commands is always taken modulo 32.
+: the sound queue's index is always below 32
+8F86C>8F870
+: the registers of the display that it waits for have taken the value by the time they are read
+7A89C>7A896 7A970>7A968

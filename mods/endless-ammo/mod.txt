@@ -1,0 +1,9 @@
+name = Endless ammo and grenades
+author = MS2EX
+version = 1
+about = Weapons that you pick up never run dry, and you always have ten grenades.
+
+# 255 is the pistol, which is endless anyway.
+frame if p1_weapon != 255: p1_ammo = max(p1_ammo, 200)
+frame if p2_weapon != 255: p2_ammo = max(p2_ammo, 200)
+frame: p1_grenades = max(p1_grenades, 10); p2_grenades = max(p2_grenades, 10)

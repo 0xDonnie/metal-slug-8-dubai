@@ -1,0 +1,14 @@
+name = Double jump
+author = MS2EX
+version = 1
+about = Press jump again in the air to jump once more.
+
+# A rule of its own: 0x093FEA is the state of a soldier in the air. It runs once per game frame and player.
+var jumps1 = 0
+var jumps2 = 0
+
+frame if long(player1) != 0x093FEA: jumps1 = 0
+frame if long(player2) != 0x093FEA: jumps2 = 0
+
+before 0x093FEA if self == player1 && p1_pressed & B && jumps1 == 0: speed_y = 0x98000; jumps1 = 1
+before 0x093FEA if self == player2 && p2_pressed & B && jumps2 == 0: speed_y = 0x98000; jumps2 = 1

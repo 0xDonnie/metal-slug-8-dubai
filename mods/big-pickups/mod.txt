@@ -1,0 +1,8 @@
+name = Bigger pickups
+author = MS2EX
+version = 1
+about = A weapon you pick up brings twice the ammunition.
+
+# Shotgun, rocket launcher, flame shot, heavy machine gun, laser: first the amount with a new weapon, then with the same again.
+word 0x092468 was 30, 30, 30, 200, 200 = 60, 60, 60, 400, 400
+word 0x092472 was 10, 20, 15, 150, 150 = 20, 40, 30, 300, 300

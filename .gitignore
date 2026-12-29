@@ -1,0 +1,104 @@
+# =============================================================================
+# Copyrighted ROMs & Extracted Binary Assets (NEVER COMMIT)
+# =============================================================================
+ROM/
+rom/
+roms/
+assets/extracted/
+extracted_assets/
+decomp_out/
+*.zip
+*.7z
+*.rar
+*.p1
+*.p2
+*.sp2
+*.s1
+*.c1
+*.c2
+*.c3
+*.c4
+*.c5
+*.c6
+*.c7
+*.c8
+*.m1
+*.v1
+*.v2
+*.v3
+*.v4
+*.bin
+*.rom
+*.sfix
+
+# =============================================================================
+# CMake & Build Artifacts
+# =============================================================================
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.cmake
+!cmake/*.cmake
+compile_commands.json
+_deps/
+
+# =============================================================================
+# Windows / MSVC / IDE Artifacts
+# =============================================================================
+.vs/
+.vscode/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.exe
+*.dll
+*.lib
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.ipdb
+*.iobj
+*.pch
+*.tlog
+*.log
+x64/
+Win32/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+# =============================================================================
+# Python / Tooling Cache
+# =============================================================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+tests/
+
+# The player's high scores
+/save/
+*.sav
+
+# What MAME leaves in the folder it is started from
+/cfg/
+/nvram/
+/snap/
+
+# Pictures and sounds, which mods take from the ROM set
+*.png
+*.bmp
+*.wav

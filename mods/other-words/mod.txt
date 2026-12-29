@@ -1,0 +1,7 @@
+name = Other words
+author = MS2EX
+version = 1
+about = Shows how to change texts. New words may be as long as the old ones, or shorter.
+
+text 0x098E62 was "INSERT COIN" = " FREE GAME "
+text 0x098E98 was " GAME OVER " = " TRY AGAIN "
