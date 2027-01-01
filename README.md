@@ -1,140 +1,145 @@
 <div align="center">
 
-**Italiano** | [English](README.en.md)
+**English** | [Italiano](README.it.md)
 
 <img src="docs/images/dubai-logo.png" alt="Metal Slug 8: Dubai" width="560">
 
 # Metal Slug 8: Dubai
 
-**Un seguito spirituale amatoriale, ambientato nella Dubai del futuro.**
+**A fan-made spiritual sequel, set in the Dubai of the future.**
 
-Sei missioni, dodici zone, nemici e boss nuovi, sedici canzoni. Da soli o in due.
+Six missions, twelve areas, new enemies and bosses, sixteen songs. Alone or with a friend.
 
-*Progetto amatoriale e non ufficiale. Non è un gioco SNK. [Leggi le note su marchi e diritti](#marchi-e-diritti).*
+*An unofficial fan project. This is not an SNK game. [Read the notes on trademarks and rights](#trademarks-and-rights).*
 
-<img src="docs/images/dubai-jlt.png" alt="Il serpente metropolitana nella notte di Jumeirah Lakes Towers" width="800">
+<img src="docs/images/dubai-jlt.png" alt="The metro serpent in the night of Jumeirah Lakes Towers" width="800">
 
 </div>
 
-## Il gioco
+## The game
 
-Dubai è invasa da soldati, androidi e macchine da guerra. Si parte dal tramonto di Downtown e si arriva alla tempesta sul Burj Al Arab,
-correndo e sparando come nei Metal Slug classici.
+Dubai has been overrun by soldiers, androids and war machines. You start at sunset in Downtown and end in a storm on top of the Burj Al Arab,
+running and gunning as in the classic Metal Slug games.
 
-**Metal Slug 8: Dubai è un seguito spirituale.** Riprende lo stile, i comandi e il ritmo della serie, ma non ne è un capitolo ufficiale:
-il numero 8 è una scelta di chi lo ha fatto, non di SNK.
+**Metal Slug 8: Dubai is a spiritual sequel.** It follows the style, the controls and the pace of the series, but it is not an official
+chapter: the number 8 was chosen by the author of this project, not by SNK.
 
-- **Dodici zone nuove**, dalla spiaggia alla metropolitana, dalla città sepolta nel deserto alla fabbrica di robot.
-- **Sei boss giganti** e una supercar d'oro che si trasforma.
-- **Nemici nuovi:** androidi con fucile, sciabola, scudo, lanciarazzi o zaino a reazione, droni, cani robot e carri volanti.
-- **Vecchie conoscenze:** soldati, beduini sui cammelli, minatori e prigionieri da liberare.
-- **Sedici canzoni**, una per ogni luogo e per ogni boss.
-- **Scena finale** e titoli di coda nuovi.
-- **Schermo largo**, movimento fluido e due giocatori.
+- **Twelve new areas**, from the beach to the metro, from a city buried in the desert to a robot factory.
+- **Six giant bosses** and a golden supercar that transforms.
+- **New enemies:** androids with rifles, sabres, shields, rocket launchers or jetpacks, drones, robot dogs and hover tanks.
+- **Old acquaintances:** soldiers, Bedouins on camels, miners, and prisoners to set free.
+- **Sixteen songs**, one for every place and every boss.
+- **A new final scene** and staff roll.
+- **Wide screen**, smooth movement and two players.
 
-## Le missioni
+## The missions
 
 | | | |
 | :---: | :---: | :---: |
-| <img src="docs/images/dubai-missione-1.png" alt="Downtown al tramonto" width="270"><br>**1. Downtown**<br>Tramonto sotto la torre più alta del mondo | <img src="docs/images/dubai-missione-2.png" alt="Il cantiere navale della Marina" width="270"><br>**2. Dubai Marina**<br>La spiaggia, la grande ruota e gli yacht | <img src="docs/images/dubai-missione-3.png" alt="Le torri di JLT di notte" width="270"><br>**3. Jumeirah Lakes Towers**<br>La metropolitana e le torri, di notte |
-| <img src="docs/images/dubai-missione-4.png" alt="Pannelli solari nel deserto" width="270"><br>**4. Il deserto**<br>La città sepolta e la strada per Jebel Ali | <img src="docs/images/dubai-missione-5.png" alt="Le officine di Al Quoz" width="270"><br>**5. Al Quoz**<br>La fabbrica di androidi e le officine | <img src="docs/images/dubai-missione-6.png" alt="Jumeirah Road all'alba" width="270"><br>**6. Burj Al Arab**<br>Jumeirah Road, l'hotel e l'eliporto nella tempesta |
+| <img src="docs/images/dubai-missione-1.png" alt="Downtown at sunset" width="270"><br>**1. Downtown**<br>Sunset below the tallest tower in the world | <img src="docs/images/dubai-missione-2.png" alt="The boatyard of the Marina" width="270"><br>**2. Dubai Marina**<br>The beach, the giant wheel and the yachts | <img src="docs/images/dubai-missione-3.png" alt="The towers of JLT at night" width="270"><br>**3. Jumeirah Lakes Towers**<br>The metro and the towers, by night |
+| <img src="docs/images/dubai-missione-4.png" alt="Solar panels in the desert" width="270"><br>**4. The desert**<br>The buried city and the road to Jebel Ali | <img src="docs/images/dubai-missione-5.png" alt="The workshops of Al Quoz" width="270"><br>**5. Al Quoz**<br>The android factory and the workshops | <img src="docs/images/dubai-missione-6.png" alt="Jumeirah Road at sunrise" width="270"><br>**6. Burj Al Arab**<br>Jumeirah Road, the hotel and the helipad in the storm |
 
-## I boss
+## The bosses
 
-<img src="docs/images/dubai-boss.png" alt="I sei boss: falco, kraken, serpente, scorpione, gigante e genio">
+<img src="docs/images/dubai-boss.png" alt="The six bosses: falcon, kraken, serpent, scorpion, giant and genie">
 
-| Missione | Boss |
+| Mission | Boss |
 | :--- | :--- |
-| Downtown | **Il falco**, un rapace meccanico che lancia piume d'acciaio |
-| Dubai Marina | **Il kraken**, un mostro di ferro che esce dall'acqua |
-| Jumeirah Lakes Towers | **Il serpente**, un treno della metropolitana diventato vivo |
-| Il deserto | **Lo scorpione**, un robot con pinze e coda velenosa |
-| Al Quoz | **Il gigante**, costruito con gru e container |
-| Burj Al Arab | **Il genio** meccanico, ultimo scontro sopra il mare |
+| Downtown | **The falcon**, a mechanical bird of prey that throws steel feathers |
+| Dubai Marina | **The kraken**, an iron monster that rises from the water |
+| Jumeirah Lakes Towers | **The serpent**, a metro train that has come alive |
+| The desert | **The scorpion**, a robot with claws and a poisonous tail |
+| Al Quoz | **The giant**, built from cranes and containers |
+| Burj Al Arab | **The mechanical genie**, the last fight above the sea |
 
 <div align="center">
-<img src="docs/images/dubai-deserto.png" alt="Lo scorpione nel deserto" width="800">
+<img src="docs/images/dubai-deserto.png" alt="The scorpion in the desert" width="800">
 </div>
 
-## Come si gioca
+## How to play
 
-**Serve una tua copia della ROM di Metal Slug 2** (`mslug2.zip`, NGM-2410): il gioco la usa per funzionare. Non è in questo repository e
-non viene fornita.
+**You need your own copy of the Metal Slug 2 ROM** (`mslug2.zip`, NGM-2410): the game needs it to run. It is not in this repository and is not
+provided.
 
-1. Metti il file in `ROM\mslug2.zip`.
-2. Compila il gioco: bastano un comando e Visual Studio 2022. **[Istruzioni complete](docs/dubai.md)**.
-3. Doppio clic su `Gioca Metal Slug 8 Dubai.cmd`.
+1. Put the file into `ROM\mslug2.zip`.
+2. Build the game with Visual Studio 2022, Git and Python 3.10 or newer. The first build downloads SDL3:
 
-| Tasto | Gamepad | Azione |
+   ```
+   python tools/dev.py build --configure --target MSlug2
+   ```
+
+   If it says that a file cannot be found, `cmake` is not in the PATH: use the "x64 Native Tools Command Prompt for VS 2022" from the Start
+   menu. The [full guide](docs/dubai.md) is in Italian.
+3. Double-click `Gioca Metal Slug 8 Dubai.cmd`.
+
+| Key | Gamepad | Action |
 | :--- | :--- | :--- |
-| Frecce | Croce o levetta sinistra | Muoversi e mirare |
-| **Z** | X | Sparare |
-| **X** | A | Saltare |
-| **C** | B | Lanciare una granata |
-| **5** | Back | Inserire un gettone |
-| **Invio** | Start | Cominciare |
-| **F2** | | Scegliere la missione |
-| **F9** | | Schermo largo |
-| **F11** | | Schermo intero |
-| **Esc** | | Uscire |
+| Arrows | D-pad or left stick | Move and aim |
+| **Z** | X | Shoot |
+| **X** | A | Jump |
+| **C** | B | Throw a grenade |
+| **5** | Back | Insert a coin |
+| **Enter** | Start | Start |
+| **F2** | | Choose a mission |
+| **F9** | | Wide screen |
+| **F11** | | Full screen |
+| **Esc** | | Quit |
 
-## Marchi e diritti
+## Trademarks and rights
 
-**Metal Slug 8: Dubai è un progetto amatoriale, fatto per passione. Non è un prodotto ufficiale e non ha alcun legame con SNK.**
+**Metal Slug 8: Dubai is a fan project, made out of passion. It is not an official product and has no connection with SNK.**
 
-### Nessun legame con SNK
+### No connection with SNK
 
-Questo progetto non è fatto, commissionato, approvato, autorizzato, sponsorizzato o sostenuto da SNK CORPORATION, né da società collegate
-o da chi ha lavorato ai giochi originali. Il titolo "Metal Slug 8" è un omaggio alla serie: non indica un capitolo ufficiale, non annuncia
-un gioco di SNK e non va confuso con i suoi prodotti presenti o futuri.
+This project is not made, commissioned, approved, authorised, sponsored or supported by SNK CORPORATION, by any related company, or by the
+people who worked on the original games. The title "Metal Slug 8" is a tribute to the series: it does not denote an official chapter, does not
+announce an SNK game, and is not to be confused with SNK's present or future products.
 
-### Marchi e loghi
+### Trademarks and logos
 
-*Metal Slug*, *Neo Geo*, *SNK*, i relativi nomi e i relativi loghi sono marchi dei rispettivi proprietari. L'autore di questo progetto **non
-ne è proprietario**, non ha una licenza per usarli e non rivendica alcun diritto su di essi. Il logo in cima alla pagina è una
-rielaborazione di quello originale: la parte "Metal Slug" resta di chi ne ha i diritti. I marchi compaiono solo per far capire a quale serie
-si ispira il gioco.
+*Metal Slug*, *Neo Geo*, *SNK*, and the related names and logos are trademarks of their respective owners. The author of this project **does not
+own them**, has no licence to use them, and claims no rights to them. The logo at the top of this page is a reworked version of the original
+one: its "Metal Slug" part still belongs to its rights holders. The trademarks appear only to show which series inspired the game.
 
-### Che cosa appartiene ad altri
+### What belongs to others
 
-I personaggi, le armi, i veicoli, i soldati, le animazioni, parte dei suoni e il programma originale di *Metal Slug 2* appartengono ai
-rispettivi proprietari. Il motore è una traduzione di quel programma e alcuni di questi elementi si vedono nelle schermate. Questo progetto
-non trasferisce a nessuno diritti su quel materiale.
+The characters, weapons, vehicles, soldiers, animations, some of the sounds and the original program of *Metal Slug 2* belong to their
+respective owners. The engine is a translation of that program, and some of these elements can be seen in the screenshots. This project does not
+transfer any rights to that material to anyone.
 
-### La ROM non è inclusa
+### The ROM is not included
 
-Questo repository non contiene la ROM di *Metal Slug 2* e non spiega dove trovarla. Per favore, non chiederla. Chi vuole giocare deve usare
-una copia che ha il diritto di usare, secondo le leggi del proprio paese.
+This repository does not contain the ROM of *Metal Slug 2* and does not explain where to find it. Please do not ask for it. Anyone who wants to
+play must use a copy that they have the right to use under the laws of their country.
 
-### Luoghi, persone e fatti
+### Places, people and events
 
-La storia è inventata e ambientata in un futuro di fantasia. Dubai, i suoi quartieri, gli edifici, gli hotel, i mezzi di trasporto e gli altri
-nomi riconoscibili servono solo all'ambientazione. I loro proprietari e gestori, e le autorità locali, non sono coinvolti e non hanno
-approvato il gioco. Ogni somiglianza con persone o fatti reali è casuale. Il gioco non vuole offendere nessun paese, popolo, cultura o
-religione.
+The story is fictional and set in an imaginary future. Dubai, its districts, buildings, hotels, means of transport and other recognisable
+names serve only as a setting. Their owners and operators, and the local authorities, are not involved and have not approved the game. Any
+resemblance to real people or events is coincidental. The game does not mean to offend any country, people, culture or religion.
 
-### Nessuna garanzia
+### No warranty
 
-Il gioco è fornito così com'è, senza garanzie di alcun tipo. Chi lo compila e lo usa lo fa sotto la propria responsabilità.
+The game is provided as it is, without warranty of any kind. Anyone who builds and uses it does so at their own risk.
 
-### Licenza
+### Licence
 
-La [licenza MIT](LICENSE) riguarda il codice di MS2EX e dei suoi collaboratori. Non dà alcun diritto su *Metal Slug*, sulla sua grafica, sulla
-sua musica, sui suoi personaggi o sui suoi marchi.
+The [MIT License](LICENSE) covers the code of MS2EX and its contributors. It gives no rights to *Metal Slug*, its graphics, its music, its
+characters or its trademarks.
 
-### Per chi ha dei diritti
+### For rights holders
 
-Se hai diritti su qualcosa che compare qui e vuoi una correzione o una rimozione, contatta l'autore tramite il profilo GitHub
+If you hold rights to something shown here and would like it corrected or removed, please contact the author through the GitHub profile
 [0xDonnie](https://github.com/0xDonnie).
 
-*Queste note spiegano la natura del progetto. Non sono un parere legale.*
+*These notes explain the nature of the project. They are not legal advice. If the two versions differ, the English one applies.*
 
-## Crediti
+## Credits
 
-- **Ideazione e gioco:** 0xDonnie
-- **Immagini delle mappe, dei boss e dei nemici nuovi:** create con ChatGPT e rielaborate per il gioco
-- **Canzoni:** create con l'AI
-- **Motore:** [MS2EX](https://github.com/Andreas711/MS2EX) di Andreas711 e collaboratori, con [licenza MIT](LICENSE). [Documentazione del motore](docs/ms2ex.md)
+- **Concept and game:** 0xDonnie
+- **Pictures of the new maps, bosses and enemies:** made with ChatGPT and reworked for the game
+- **Songs:** made with AI
+- **Engine:** [MS2EX](https://github.com/Andreas711/MS2EX) by Andreas711 and contributors, under the [MIT License](LICENSE). [Engine documentation](docs/ms2ex.md)
 - **Metal Slug 2:** SNK, 1998
 
 <div align="center">
