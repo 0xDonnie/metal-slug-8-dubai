@@ -103,3 +103,31 @@ tests/
 !docs/images/*.png
 *.bmp
 *.wav
+
+# =============================================================================
+# Metal Slug 8: Dubai. Never on GitHub, not even in a private repository:
+# game files, sound, pictures, saves and packages that contain them
+# =============================================================================
+archivio/
+/build-*/
+/mods/market-assault/
+/mods/metal-slug-8-dubai/
+/tools/dubai/art/
+/tools/dubai/music/
+*.squashfs
+*.neo
+*.mp3
+*.ogg
+*.flac
+*.m4a
+*.raw
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.psd
+*.srm
+*.state
+.env
+.env.*
+.claude/settings.local.json
