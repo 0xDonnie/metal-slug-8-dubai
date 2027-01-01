@@ -23,8 +23,10 @@ Se accanto al repository c'e' un'altra cartella `AI-songs`, i programmi usano qu
 Servono Windows, Visual Studio 2022 con C++, Git e Python 3.10 o piu' nuovo. La prima volta serve Internet: CMake scarica SDL3.
 
 ```
-python tools/dev.py build --configure
+python tools/dev.py build --configure --target MSlug2
 ```
+
+Se dice che non trova un file, manca `cmake` nel PATH: usare "x64 Native Tools Command Prompt for VS 2022" dal menu Start.
 
 Poi doppio clic su `Gioca Metal Slug 8 Dubai.cmd`. La mod e' gia' pronta: non serve rifarla.
 
