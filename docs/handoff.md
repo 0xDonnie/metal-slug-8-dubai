@@ -12,7 +12,7 @@ coverage. Neither is assigned as an active bug.
 
 - The project is called **MS2EX**, its programs and libraries `MSlug2.exe` and `mslug2_*`.
 - License: [MIT](../LICENSE).
-- The [README](../README.md) is for visitors; the options are in [playing.md](playing.md).
+- The [README](../README.md) presents Metal Slug 8: Dubai, [ms2ex.md](ms2ex.md) the engine; the options are in [playing.md](playing.md).
 - **Download:** `tools/make_release.py` packs a ZIP file that runs without Python or Visual C++ ([infrastructure.md](infrastructure.md), "Making a release"). `FileStorage` reads
   `mslug2.zip` as it is (`runtime/zip_file.h`, by checksum, so the names in it do not matter); `ROM/extracted` still comes first if it is there. If the game is missing, a
   message box names the folder. The C++ runtime is linked into the programs, and `SDL3.dll` is built without the folder names of the computer (`/d1trimfile`); the script

@@ -1,6 +1,6 @@
 # Developer infrastructure
 
-For current priorities, read the [developer handoff](handoff.md). For playing, see the [README](../README.md) and [playing.md](playing.md).
+For current priorities, read the [developer handoff](handoff.md). For playing, see the [README of MS2EX](ms2ex.md) and [playing.md](playing.md).
 
 ## Using the tools
 

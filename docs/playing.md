@@ -1,6 +1,6 @@
 # Playing
 
-The keys are in the [README](../README.md#controls). This page has the rest: how the game starts, what is saved, and every option.
+The keys are in the [README of MS2EX](ms2ex.md#controls). This page has the rest: how the game starts, what is saved, and every option.
 `MSlug2.exe` without a valid option prints the whole list.
 
 ## Starting
