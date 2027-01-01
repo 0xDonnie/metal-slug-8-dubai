@@ -12641,12 +12641,14 @@ bool CampaignActor::f_049360() {
             goto at_0493B4;
         }
     }
-    const auto got_2 = f_0032A8(u8(1U));
-    a0_2 = got_2.a0;
-    carry_2 = got_2.carry;
-    if (!carry_2) return false;
-    if (f_0033A2(0U, 0U, a0_2, 0x494A2U).carry) return false;
-    d0 = u8(1U);
+    {
+        const auto got_2 = f_0032A8(u8(1U));
+        a0_2 = got_2.a0;
+        carry_2 = got_2.carry;
+        if (!carry_2) return false;
+        if (f_0033A2(0U, 0U, a0_2, 0x494A2U).carry) return false;
+        d0 = u8(1U);
+    }
 at_0493B4:
     f_04A48A(d0);
     return true;

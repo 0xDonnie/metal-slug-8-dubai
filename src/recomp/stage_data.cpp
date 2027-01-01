@@ -35308,7 +35308,7 @@ bool run_title_logo_actor_in_work_ram(CartridgeRam& ram, std::span<const std::ui
 
 bool is_native_actor_handler(std::uint32_t handler) noexcept {
     if (is_tutorial_actor(handler) || is_title_logo_actor_handler(handler) || is_demo_actor(handler) ||
-        is_mission1_actor(handler) || is_mission2_actor(handler) || is_campaign_actor(handler)) return true;
+        is_mission1_actor(handler) || is_mission2_actor(handler) || is_campaign_actor(handler) || is_dubai_actor(handler)) return true;
     switch (handler) {
     case 0x000906D6U: case 0x000906E0U: case 0x00090B82U: case 0x00090B98U:  // event scripts
     case 0x000BE184U: case 0x000BE1E6U:                                      // GO prompt
@@ -35409,6 +35409,11 @@ NativeActorDispatchResult dispatch_first_translation_in_work_ram(CartridgeRam& r
     const auto handler = ram_read_u32(ram, actor_a6);
     out.known = is_native_actor_handler(handler);
     if (!out.known) return out;
+    if (is_dubai_actor(handler)) {      // enhancement: only a mod with these actors names them
+        out.resume_actor_a6 = actor_a6;
+        out.ok = run_campaign_actor(ram, p1_rom, p2_rom, actor_a6, handler, host, out);
+        return out;
+    }
     if (is_campaign_actor(handler)) {   // first: it also replaces older translations that knew only part of a state
         out.resume_actor_a6 = actor_a6;
         out.ok = run_campaign_actor(ram, p1_rom, p2_rom, actor_a6, handler, host, out);

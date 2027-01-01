@@ -92,6 +92,29 @@ SdlPlatform::~SdlPlatform() {
     if (initialized_) SDL_Quit();
 }
 
+void SdlPlatform::choose_gamepads(std::string_view paths) {
+    const auto comma = paths.find(',');
+    chosen_[0] = paths.substr(0U, comma);
+    chosen_[1] = comma == std::string_view::npos ? std::string_view{} : paths.substr(comma + 1U);
+    choice_ = !paths.empty();
+}
+
+void SdlPlatform::add_gamepad(SDL_JoystickID id) {
+    std::size_t player = gamepads_.size();
+    if (!choice_) {
+        player = static_cast<std::size_t>(std::find(gamepads_.begin(), gamepads_.end(), nullptr) - gamepads_.begin());
+    } else {
+        const char* const path = SDL_GetGamepadPathForID(id);
+        for (std::size_t i = gamepads_.size(); i-- > 0U;)
+            if (!gamepads_[i] && lost_[i]) player = i;
+        for (std::size_t i = 0; i < gamepads_.size(); ++i)
+            if (!gamepads_[i] && path != nullptr && !chosen_[i].empty() && chosen_[i] == path) player = i;
+    }
+    if (player == gamepads_.size()) return;
+    gamepads_[player].reset(SDL_OpenGamepad(id));
+    lost_[player] = false;
+}
+
 WindowEvents SdlPlatform::poll_events() {
     WindowEvents result{};
     SDL_Event event;
@@ -114,6 +137,10 @@ WindowEvents SdlPlatform::poll_events() {
                 }
             }
             if (event.key.repeat) break;
+            if (event.key.scancode == SDL_SCANCODE_F4 && (event.key.mod & SDL_KMOD_ALT) != 0U) {     // how Batocera ends a game
+                result.quit = true;
+                break;
+            }
             if (event.key.scancode == SDL_SCANCODE_RETURN || event.key.scancode == SDL_SCANCODE_KP_ENTER) result.enter = true;
             if (event.key.scancode == SDL_SCANCODE_F8) result.online = true;
             if (event.key.scancode == SDL_SCANCODE_ESCAPE) result.escape = true;
@@ -128,14 +155,15 @@ WindowEvents SdlPlatform::poll_events() {
             if (event.key.scancode == SDL_SCANCODE_F11)
                 SDL_SetWindowFullscreen(window_.get(), (SDL_GetWindowFlags(window_.get()) & SDL_WINDOW_FULLSCREEN) == 0U);
             break;
-        case SDL_EVENT_GAMEPAD_ADDED: {
-            const auto free = std::find(gamepads_.begin(), gamepads_.end(), nullptr);
-            if (free != gamepads_.end()) free->reset(SDL_OpenGamepad(event.gdevice.which));
+        case SDL_EVENT_GAMEPAD_ADDED:
+            add_gamepad(event.gdevice.which);
             break;
-        }
         case SDL_EVENT_GAMEPAD_REMOVED:
-            for (auto& gamepad : gamepads_)
-                if (gamepad && SDL_GetGamepadID(gamepad.get()) == event.gdevice.which) gamepad.reset();
+            for (std::size_t player = 0; player < gamepads_.size(); ++player)
+                if (gamepads_[player] && SDL_GetGamepadID(gamepads_[player].get()) == event.gdevice.which) {
+                    gamepads_[player].reset();
+                    lost_[player] = true;
+                }
             break;
         default:
             break;
@@ -212,6 +240,14 @@ bool SdlPlatform::present(const hal::FrameBuffer& frame, std::string_view messag
         const auto* const from = frame.pixels.data() + y / scale * video::kScreenWidth;
         for (int x = 0; x < video::kScreenWidth; ++x) std::fill_n(out + x * scale, scale, from[x]);
     });
+}
+
+bool SdlPlatform::present_narrow(const hal::FrameBuffer& frame, std::string_view message) {
+    const bool fill = fill_;
+    fill_ = false;
+    const bool good = present(frame, message);
+    fill_ = fill;
+    return good;
 }
 
 double SdlPlatform::shape() const {

@@ -20,6 +20,7 @@ enum Table : unsigned {
     kGlideSpeed = 0x0C00U, kRateLow = 0x0E00U, kRateHigh = 0x0F00U,
     kTempo = 0x4B99U,
     kSystemSong = 0x247CU, kCoinEffect = 0x2495U, kSystemInstruments = 0x24A7U,
+    kLastSong = 0x30U,               // of the cartridge
     kInstrumentRoot = 0x0080U, kSongRoot = 0x0084U, kEffectRoot = 0x0088U,
 };
 
@@ -1599,7 +1600,15 @@ void SoundDriver::next_command() {
     case 0x00U:  // 0x2072
         set_fade_speed(r8(kNextFadeSpeed));
         w8(kNextFadeSpeed, 0U);
-        if (open_entry(kSongRoot, header)) {
+        if (code > kLastSong && ports_.replaces(r16(kRequest))) {
+            // Enhancement: a song that only a mod has. The table holds nothing up there; the first mission's song, which never
+            // ends, plays without a sound in its place.
+            header = open_pointer(open_pointer(kSongRoot) + 4U);
+            starts_silent_ = true;
+            song_start(header);
+            starts_silent_ = false;
+            ports_.sound_began(r16(kRequest));
+        } else if (open_entry(kSongRoot, header)) {
             starts_silent_ = ports_.replaces(r16(kRequest));
             song_start(header);
             starts_silent_ = false;

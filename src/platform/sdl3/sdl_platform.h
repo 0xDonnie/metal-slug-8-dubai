@@ -44,12 +44,17 @@ public:
     std::string error() const { return SDL_GetError(); }
     ~SdlPlatform() override;
 
+    // The devices of players 1 and 2, with a comma between them. Before open(). Without it the first two gamepads play.
+    void choose_gamepads(std::string_view paths);
     WindowEvents poll_events();
     void set_title(const std::string& title);
     void enter_text(bool on);
 
     bool present(const hal::FrameBuffer& frame, std::string_view message) override;
     void fill_window(bool fill) override { fill_ = fill; }
+    // The same picture with its own shape, black beside it, even in a window that the game's pictures fill.
+    bool present_narrow(const hal::FrameBuffer& frame, std::string_view message);
+    void fill_screen() { (void)SDL_SetWindowFullscreen(window_.get(), true); (void)SDL_SyncWindow(window_.get()); (void)SDL_HideCursor(); }
     double shape() const override;
     int scale(int width) const override;
     double refresh_rate() const override;
@@ -88,7 +93,11 @@ private:
     bool entering_text_ = false;
     std::unique_ptr<SDL_AudioStream, Deleter<SDL_DestroyAudioStream>> audio_;
     float waiting_ = 0.0F;              // smoothed number of samples between play() and the device
-    std::array<Gamepad, 2> gamepads_;   // players 1 and 2, in the order they were connected
+    void add_gamepad(SDL_JoystickID id);
+    std::array<Gamepad, 2> gamepads_;   // players 1 and 2, in the order they were connected or as chosen
+    std::array<std::string, 2> chosen_; // their devices
+    bool choice_ = false;
+    std::array<bool, 2> lost_{};        // a chosen gamepad that was unplugged: it may come back under another name
 };
 
 // Writes the picture as a BMP file.

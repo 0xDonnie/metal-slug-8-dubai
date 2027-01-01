@@ -280,4 +280,8 @@ bool is_campaign_actor(std::uint32_t handler) noexcept;
 // A state of the earlier missions with a translation of its own elsewhere too; that one covers what the one here declines.
 bool has_second_translation(std::uint32_t handler) noexcept;
 
+// Actors of a mod, dubai_actors.cpp. False: the program ROM has no such actors.
+bool is_dubai_actor(std::uint32_t handler) noexcept;
+bool run_dubai_actor(CampaignActor& actor, std::uint32_t handler);
+
 }  // namespace mslug2::recomp

@@ -37,6 +37,7 @@ add_library(mslug2_recomp_core STATIC
     src/recomp/campaign_mission6.cpp
     src/recomp/campaign_others.cpp
     src/recomp/campaign_shared.cpp
+    src/recomp/dubai_actors.cpp
 )
 target_include_directories(mslug2_recomp_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 if(MSVC)

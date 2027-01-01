@@ -9,6 +9,7 @@
 #include "mslug2/runtime/game_session.h"
 #include "mslug2/runtime/host_text.h"
 #include "mslug2/runtime/memory_card.h"
+#include "mslug2/runtime/mod_files.h"
 #include "mslug2/runtime/mod_menu.h"
 #include "mslug2/runtime/mods.h"
 #include "mslug2/runtime/online_game.h"
@@ -16,6 +17,7 @@
 #include "mslug2/runtime/operator_settings.h"
 #include "mslug2/runtime/session_machine.h"
 #include "mslug2/runtime/smooth_screen.h"
+#include "mslug2/runtime/system_rom_display.h"
 #include "sdl_platform.h"
 #include "udp_link.h"
 #include "workers.h"
@@ -52,6 +54,9 @@ struct Options {
     bool roms_explicit = false;
     std::string screenshot;        // written on exit
     int scale = 3;
+    bool fullscreen = false;
+    std::string pads;              // the gamepads of players 1 and 2, as SDL names their devices
+    std::filesystem::path logo;    // shown instead of the hardware test's pictures
     int periods = 0;               // exit after this many display periods; 0 = run until closed
     int capture_at = 0;            // automated diagnostic capture at this display period
     bool unpaced = false;          // automated diagnostics only
@@ -261,6 +266,10 @@ constexpr const char* kUsage =
     "              [--how-to-play on|off] [--show none|level|credits|both] [--language NAME]\n"
     "  --roms PLACE      the ROM set: mslug2.zip, or a folder with it or with the files of tools/extract_rom.py\n"
     "                    (default ROM/extracted or ROM/mslug2.zip, here, beside the program or above it)\n"
+    "  --fullscreen      begin with the whole screen (key F11)\n"
+    "  --logo FILE.png   a logo of your own before the NEO-GEO one: pictures of 320x224 row by row, shown during the four\n"
+    "                    seconds of the hardware test; with --missions both logos come before the title\n"
+    "  --pads PATH,PATH  the gamepads of players 1 and 2, /dev/input/event5 for example; others are left alone\n"
     "  --volume N        sound volume in percent, 0 to 100 (default 100; M turns the sound off and on)\n"
     "  --silent          open no sound device\n"
     "  --no-slowdown     steady speed even where the original slowed down (key F3 switches during play)\n"
@@ -308,6 +317,7 @@ bool parse_options(int argc, char** argv, Options& options) {
         if (name == "--unpaced") { options.unpaced = true; continue; }
         if (name == "--missions") { options.start = mslug2::runtime::PowerOn::mission_menu; options.start_explicit = true; continue; }
         if (name == "--attract") { options.start = mslug2::runtime::PowerOn::attract; options.start_explicit = true; continue; }
+        if (name == "--fullscreen") { options.fullscreen = true; continue; }
         if (name == "--silent") { options.silent = true; continue; }
         if (name == "--no-slowdown") { options.slowdown = false; continue; }
         if (name == "--smooth" || name == "--no-smooth") { options.smooth = name == "--smooth"; options.smooth_explicit = true; continue; }
@@ -343,6 +353,8 @@ bool parse_options(int argc, char** argv, Options& options) {
         else if (name == "--mods") { options.mods = mslug2::runtime::split_mod_list(value); options.mods_explicit = true; }
         else if (name == "--mods-dir") options.mods_dir = value;
         else if (name == "--screenshot") options.screenshot = value;
+        else if (name == "--logo") options.logo = value;
+        else if (name == "--pads") options.pads = value;
         else if (name == "--scale") { if (!number(options.scale, 1, 16)) return false; }
         else if (name == "--join") options.join = value;
         else if (name == "--friend") options.friend_at = value;
@@ -380,6 +392,36 @@ void locate_game(Options& options) {
     for (auto directory = options.program.parent_path(); !found(directory, false); directory = directory.parent_path())
         if (directory == directory.parent_path()) return;
 }
+
+// The pictures of --logo, row by row in one file. They only cover the hardware test: the machine behind them does what it always does.
+class OwnLogo {
+public:
+    bool load(const std::filesystem::path& path, std::string& error) {
+        std::ifstream file(path, std::ios::binary);
+        const std::vector<std::uint8_t> bytes{std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>()};
+        if (bytes.empty()) { error = "cannot be read"; return false; }
+        mslug2::runtime::Picture picture;
+        if (!mslug2::runtime::read_png(bytes, picture, error)) return false;
+        if (picture.width == 0U || picture.width % kWidth != 0U || picture.height == 0U || picture.height % kHeight != 0U) { error = "is not made of pictures of 320x224"; return false; }
+        pixels_.reserve(picture.pixels.size());
+        for (std::size_t top = 0; top < picture.height; top += kHeight)
+            for (std::size_t left = 0; left < picture.width; left += kWidth)
+                for (std::size_t y = 0; y < kHeight; ++y)
+                    for (std::size_t x = 0; x < kWidth; ++x) pixels_.push_back(picture.pixels[(top + y) * picture.width + left + x] | 0xFF000000U);
+        return true;
+    }
+    bool loaded() const { return !pixels_.empty(); }
+    // `period` of the hardware test, from 0.
+    std::span<const std::uint32_t> picture(std::uint64_t period) const {
+        const auto count = pixels_.size() / kPixels;
+        const auto index = std::min<std::uint64_t>(period * count / mslug2::runtime::kHardwareTestPeriods, count - 1U);
+        return std::span(pixels_).subspan(static_cast<std::size_t>(index) * kPixels, kPixels);
+    }
+
+private:
+    static constexpr std::size_t kWidth = mslug2::video::kScreenWidth, kHeight = mslug2::video::kScreenHeight, kPixels = kWidth * kHeight;
+    std::vector<std::uint32_t> pixels_;
+};
 
 // Something that keeps the game from starting. Automated runs have nobody to press the button.
 void report_failure(const Options& options, const std::string& text) {
@@ -454,11 +496,18 @@ int main(int argc, char** argv) {
     if (!options.wide_explicit && !options.automated()) options.wide = read_display(save_dir / "display.txt", "wide");
     if (!load_game(options.mods)) return EXIT_FAILURE;
     platform::SdlPlatform platform;
+    platform.choose_gamepads(options.pads);
     if (!platform.open(title, options.scale)) {
         report_failure(options, "No window could be opened: " + platform.error());
         return EXIT_FAILURE;
     }
 
+    if (options.fullscreen) platform.fill_screen();
+    OwnLogo own_logo;
+    if (!options.logo.empty()) {
+        std::string error;
+        if (!own_logo.load(options.logo, error)) std::cerr << "MSlug2: " << runtime::shown(options.logo) << ' ' << error << '\n';
+    }
     const float volume = static_cast<float>(options.volume) / 100.0F;
     if (options.audible() && !platform.open_audio(volume))
         std::cerr << "MSlug2: no sound device, playing silently: " << platform.error() << '\n';
@@ -507,6 +556,9 @@ int main(int argc, char** argv) {
     std::vector<SlowdownEvent> switches;
     session->set_pacing(slowdown ? runtime::Pacing::original : runtime::Pacing::fixed);
     auto start = options.start;
+    // With a logo of one's own, --missions goes through both logos first.
+    bool logos_first = own_logo.loaded() && start == runtime::PowerOn::mission_menu && !options.host && options.join.empty();
+    if (logos_first) start = runtime::PowerOn::machine;
     if (!session->power_on(start)) { std::cerr << "MSlug2: cartridge boot failed\n"; return EXIT_FAILURE; }
     hal::FramePacer pacer;
     // The smooth or wide display, made anew for each choice of mods.
@@ -729,6 +781,17 @@ int main(int argc, char** argv) {
                 notice_frames = 180U;
             }
         }
+        if (logos_first) {
+            // On to the title when the logos are over, or when somebody presses a button.
+            const auto pressed = platform.read();
+            const bool over = session->periods() + 2U >= runtime::kHardwareTestPeriods + runtime::kLogoPeriods;
+            if (events.restart || events.missions || events.mods || events.online || online) logos_first = false;
+            else if (over || (session->periods() > 30U && ((pressed.pads[0] | pressed.pads[1]) & 0xF0U || pressed.start_select != 0U))) {
+                logos_first = false;
+                keys_from_menu = true;
+                events.missions = true;
+            }
+        }
         bool new_mods = false;
         if (events.mods && !menu.is_open()) {
             std::vector<std::string> active;
@@ -847,10 +910,17 @@ int main(int argc, char** argv) {
             capture_current_frame();
         }
         const auto& text = notice_frames != 0U ? notice : message;
+        const auto shown_period = session->periods() - 1U;
+        const bool with_logo = own_logo.loaded() && start == runtime::PowerOn::machine && !playing_online() && ran && shown_period < runtime::kHardwareTestPeriods;
         const bool pictures = smooth && smooth->available();
         const auto next_begins = options.unpaced ? 0U : pacer.next_frame(platform);
         bool good = true;
-        if (!pictures) good = platform.present(*frame, text);
+        if (with_logo) {
+            const auto picture = own_logo.picture(shown_period);
+            std::copy(picture.begin(), picture.end(), frame->pixels.begin());
+            good = platform.present_narrow(*frame, text);
+        }
+        else if (!pictures) good = platform.present(*frame, text);
         else if (!ran) good = screen->show_at(*smooth, 1.0, text);
         else if (options.unpaced && !smooth->glides()) good = screen->show_at(*smooth, 1.0, text);
         else if (options.unpaced) for (const double phase : {0.0, 0.25, 0.5, 0.75}) good = good && screen->show_at(*smooth, phase, text);
@@ -860,7 +930,7 @@ int main(int argc, char** argv) {
             return EXIT_FAILURE;
         }
         if (notice_frames != 0U) --notice_frames;
-        if (!options.unpaced && (!pictures || !ran)) platform.sleep_until_ns(next_begins);
+        if (!options.unpaced && (with_logo || !pictures || !ran)) platform.sleep_until_ns(next_begins);
     }
     if (playing_online()) {
         const auto& game = online->game;

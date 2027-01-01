@@ -118,7 +118,8 @@ music 0x2C once = "complete.wav"
 ```
 
 WAV files with 8, 16, 24 or 32 bits, one or two channels and any rate. Songs have numbers from 0x20 to 0xFF, sounds and voices
-0x1000 more. `volume` is in percent. Music starts again at its end, or at `loop from` so many seconds, unless it is `once`;
+0x1000 more. The game's own songs are 0x20 to 0x30; a song with a higher number is an additional one, for a mod whose changed
+data asks for it. `volume` is in percent. Music starts again at its end, or at `loop from` so many seconds, unless it is `once`;
 a sound is played once unless it says `loop`. The original driver goes on in silence, so fades, pauses and the length of a song work as in
 the game: a song that the game waits for ends when the original one would.
 

@@ -405,7 +405,7 @@ bool run_campaign_actor(CartridgeRam& ram, std::span<const std::uint8_t> p1, std
     if (p1.size() != 0x100000U || p2.size() != 0x200000U) return false;
     ScopedRamTransaction tx(ram);
     CampaignActor actor{tx.ram(), p1, p2, a, host, out};
-    if (!actor.run_named_state(handler) || !actor.ok) return false;
+    if (!(is_dubai_actor(handler) ? run_dubai_actor(actor, handler) : actor.run_named_state(handler)) || !actor.ok) return false;
     tx.commit();
     return true;
 }

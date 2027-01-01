@@ -9095,13 +9095,15 @@ void CampaignActor::f_0A5D82(u32 a1) {
     d0_5 = u8(heading(v_3, v_4));
     v_5 = u16(word(0x7CU) - 0x40U);
     v_6 = u16(((u16((s16(v_3) >= 0 ? v_3 : 0U - v_3) + (s16(v_4) >= 0 ? v_4 : 0U - v_4)) * (s16(v_5) >= 0x40 ? u32(v_5) : 0x40U)) >> 7) + 0x40U);
-    const auto got_2 = polar(u32(s16(byte(0x7FU) != 0xCU || v_6 < word(0x7CU) ? v_6 : word(0x7CU))) << 8, d0_5);
-    d0_6 = u32(got_2.x);
-    d1_3 = u32(got_2.y);
-    d0_4 = d0_6;
-    d1_2 = d1_3;
-    d2 = v_3;
-    d3 = v_4;
+    {
+        const auto got_2 = polar(u32(s16(byte(0x7FU) != 0xCU || v_6 < word(0x7CU) ? v_6 : word(0x7CU))) << 8, d0_5);
+        d0_6 = u32(got_2.x);
+        d1_3 = u32(got_2.y);
+        d0_4 = d0_6;
+        d1_2 = d1_3;
+        d2 = v_3;
+        d3 = v_4;
+    }
 at_0A5E00:
     if (s32((d0_4 - (u32(d2) << 16)) ^ d0_4) < 0) {
         d0_7 = d0_4;
@@ -10748,17 +10750,19 @@ void CampaignActor::f_0BF1F0() {
         }
         lng(0x6CU, 0xFFFFFFFFU);
     }
-    const auto got_2 = f_003462(0U, 0U, 0xBF154U);
-    a0_2 = got_2.a0;
-    carry_2 = got_2.carry;
-    byte(0x89U) = u8(!carry_2 ? 0xFFU : 0U);
-    if (carry_2) {
-        const auto got_3 = f_003400();
-        a0_3 = got_3.a0;
-        carry_3 = got_3.carry;
-        if (!carry_3) lng(0x6CU, a0_3);
-    } else {
-        lng(0x6CU, a0_2);
+    {
+        const auto got_2 = f_003462(0U, 0U, 0xBF154U);
+        a0_2 = got_2.a0;
+        carry_2 = got_2.carry;
+        byte(0x89U) = u8(!carry_2 ? 0xFFU : 0U);
+        if (carry_2) {
+            const auto got_3 = f_003400();
+            a0_3 = got_3.a0;
+            carry_3 = got_3.carry;
+            if (!carry_3) lng(0x6CU, a0_3);
+        } else {
+            lng(0x6CU, a0_2);
+        }
     }
 at_0BF260:
     d0_2 = lng(0x6CU);
