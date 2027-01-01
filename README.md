@@ -39,6 +39,23 @@ chapter: the number 8 was chosen by the author of this project, not by SNK.
 | <img src="docs/images/dubai-missione-1.png" alt="Downtown at sunset" width="270"><br>**1. Downtown**<br>Sunset below the tallest tower in the world | <img src="docs/images/dubai-missione-2.png" alt="The boatyard of the Marina" width="270"><br>**2. Dubai Marina**<br>The beach, the giant wheel and the yachts | <img src="docs/images/dubai-missione-3.png" alt="The towers of JLT at night" width="270"><br>**3. Jumeirah Lakes Towers**<br>The metro and the towers, by night |
 | <img src="docs/images/dubai-missione-4.png" alt="Solar panels in the desert" width="270"><br>**4. The desert**<br>The buried city and the road to Jebel Ali | <img src="docs/images/dubai-missione-5.png" alt="The workshops of Al Quoz" width="270"><br>**5. Al Quoz**<br>The android factory and the workshops | <img src="docs/images/dubai-missione-6.png" alt="Jumeirah Road at sunrise" width="270"><br>**6. Burj Al Arab**<br>Jumeirah Road, the hotel and the helipad in the storm |
 
+## The enemies
+
+Drawn for this game:
+
+| | | |
+| :---: | :---: | :---: |
+| <img src="docs/images/dubai-nemico-fucile.png" alt="Rifle android" height="110"><br>**Rifle android**<br>The basic infantry of the robot army | <img src="docs/images/dubai-nemico-sciabola.png" alt="Sabre android" height="110"><br>**Sabre android**<br>Runs at you with a glowing blade | <img src="docs/images/dubai-nemico-scudo.png" alt="Shield android" height="110"><br>**Shield android**<br>Advances behind its shield and shoots |
+| <img src="docs/images/dubai-nemico-razzi.png" alt="Rocket android" height="110"><br>**Rocket android**<br>Carries a launcher on its shoulder | <img src="docs/images/dubai-nemico-jet.png" alt="Jetpack android" height="110"><br>**Jetpack android**<br>Attacks from the air | <img src="docs/images/dubai-nemico-cane.png" alt="Robot dog" height="110"><br>**Robot dog**<br>Fast and low, it leaps at you |
+| <img src="docs/images/dubai-nemico-drone.png" alt="Combat drone" height="110"><br>**Combat drone**<br>Hunts from above | <img src="docs/images/dubai-nemico-carro.png" alt="Hover tank" height="110"><br>**Hover tank**<br>Hovers above the ground, with a big gun | <img src="docs/images/dubai-nemico-supercar.png" alt="Golden supercar" height="110"><br>**Golden supercar**<br>A mid-boss on legs, on Jumeirah Road |
+
+**Old acquaintances from Metal Slug 2:**
+
+- Soldiers with rifles, shields and mortars
+- Bedouins with scimitars, on foot and on camels, and the man in the turban who leads them
+- Green tanks, clawed crawlers, armoured fortresses and covered wagons
+- Miners, who are civilians: they work and run away
+
 ## The bosses
 
 <img src="docs/images/dubai-boss.png" alt="The six bosses: falcon, kraken, serpent, scorpion, giant and genie">

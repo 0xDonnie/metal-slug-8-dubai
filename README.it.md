@@ -39,6 +39,23 @@ il numero 8 è una scelta di chi lo ha fatto, non di SNK.
 | <img src="docs/images/dubai-missione-1.png" alt="Downtown al tramonto" width="270"><br>**1. Downtown**<br>Tramonto sotto la torre più alta del mondo | <img src="docs/images/dubai-missione-2.png" alt="Il cantiere navale della Marina" width="270"><br>**2. Dubai Marina**<br>La spiaggia, la grande ruota e gli yacht | <img src="docs/images/dubai-missione-3.png" alt="Le torri di JLT di notte" width="270"><br>**3. Jumeirah Lakes Towers**<br>La metropolitana e le torri, di notte |
 | <img src="docs/images/dubai-missione-4.png" alt="Pannelli solari nel deserto" width="270"><br>**4. Il deserto**<br>La città sepolta e la strada per Jebel Ali | <img src="docs/images/dubai-missione-5.png" alt="Le officine di Al Quoz" width="270"><br>**5. Al Quoz**<br>La fabbrica di androidi e le officine | <img src="docs/images/dubai-missione-6.png" alt="Jumeirah Road all'alba" width="270"><br>**6. Burj Al Arab**<br>Jumeirah Road, l'hotel e l'eliporto nella tempesta |
 
+## I nemici
+
+Disegnati per questo gioco:
+
+| | | |
+| :---: | :---: | :---: |
+| <img src="docs/images/dubai-nemico-fucile.png" alt="Androide con fucile" height="110"><br>**Androide con fucile**<br>La fanteria dell'esercito dei robot | <img src="docs/images/dubai-nemico-sciabola.png" alt="Androide con sciabola" height="110"><br>**Androide con sciabola**<br>Ti corre addosso con una lama luminosa | <img src="docs/images/dubai-nemico-scudo.png" alt="Androide con scudo" height="110"><br>**Androide con scudo**<br>Avanza dietro lo scudo e spara |
+| <img src="docs/images/dubai-nemico-razzi.png" alt="Androide con lanciarazzi" height="110"><br>**Androide con lanciarazzi**<br>Porta il lanciarazzi in spalla | <img src="docs/images/dubai-nemico-jet.png" alt="Androide volante" height="110"><br>**Androide volante**<br>Attacca dall'alto con lo zaino a reazione | <img src="docs/images/dubai-nemico-cane.png" alt="Cane robot" height="110"><br>**Cane robot**<br>Veloce e basso, ti salta addosso |
+| <img src="docs/images/dubai-nemico-drone.png" alt="Drone da combattimento" height="110"><br>**Drone da combattimento**<br>Dà la caccia dall'alto | <img src="docs/images/dubai-nemico-carro.png" alt="Carro volante" height="110"><br>**Carro volante**<br>Sospeso da terra, con un grosso cannone | <img src="docs/images/dubai-nemico-supercar.png" alt="Supercar d'oro" height="110"><br>**Supercar d'oro**<br>Un boss intermedio con le zampe, su Jumeirah Road |
+
+**Vecchie conoscenze di Metal Slug 2:**
+
+- Soldati con fucile, scudo e mortaio
+- Beduini con la scimitarra, a piedi e sui cammelli, e l'uomo col turbante che li comanda
+- Carri armati verdi, cingolati con gli artigli, fortezze corazzate e carri coperti
+- Minatori, che sono civili: lavorano e scappano
+
 ## I boss
 
 <img src="docs/images/dubai-boss.png" alt="I sei boss: falco, kraken, serpente, scorpione, gigante e genio">
