@@ -105,29 +105,23 @@ tests/
 *.wav
 
 # =============================================================================
-# Metal Slug 8: Dubai. Never on GitHub, not even in a private repository:
-# game files, sound, pictures, saves and packages that contain them
+# Metal Slug 8: Dubai. Everything that building it needs is in the repository,
+# except the ROM set of Metal Slug 2 and what contains it
 # =============================================================================
 archivio/
 /build-*/
+/strumenti/zig/
+# Holds data of the ROM set: make it with tools/make_market_level.py
 /mods/market-assault/
-/mods/metal-slug-8-dubai/
-/tools/dubai/art/
-/tools/dubai/music/
 *.squashfs
 *.neo
-*.mp3
-*.ogg
-*.flac
-*.m4a
-*.raw
-*.jpg
-*.jpeg
-*.webp
-*.gif
-*.psd
 *.srm
 *.state
 .env
 .env.*
 .claude/settings.local.json
+# Our own pictures, and the finished mods
+!/tools/dubai/art/*.png
+!/tools/dubai/logo-0xdonnie.png
+!/mods/metal-slug-8-dubai/*.png
+!/mods/metal-slug-8-dubai/*.wav

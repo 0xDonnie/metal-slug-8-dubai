@@ -1,12 +1,12 @@
 // Does every attack of every boss begin, reach the player and kill? A soldier who only stands or walks to a place and never
 // shoots, against a boss that never ends (its strength is set again), on the ROM set of `build.py --quick`.
 // Lives and the clock are filled up again; being hit and dying are the game's own. Needs the counting copy of the actors
-// (build/dubai/make_log.py).
+// (tools/dubai/make_log.py).
 //   attacks <rom_dir> <mission 1..6> <frames> <seed> <place: 0 far left, 1 middle, 2 close, 3 walks about and jumps>
 #define main play_scripts_main
 #include "../play_scripts.cpp"
 #undef main
-#include "../../build/dubai/attack_log.h"
+#include "attack_log.h"
 AttackLog attack_log;
 
 int main(int argc, char** argv) {

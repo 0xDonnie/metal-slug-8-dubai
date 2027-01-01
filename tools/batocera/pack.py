@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT.parent
 MOD = "metal-slug-8-dubai"
+SDL3 = next((p for p in (PROJECT / "strumenti/sdl3-prova", ROOT / "strumenti/sdl3-prova") if p.is_dir()), ROOT / "strumenti/sdl3-prova")
 TARGET = PROJECT / "pacchetti Batocera" / "Metal Slug 8 Dubai.squashfs"
 PERIODS = 5000      # display periods of a test game; its memory is compared 800 before the end, as the logos count apart
 
@@ -72,7 +73,7 @@ def on_linux(package, folder):
     for name, options in JOBS:
         at = linux(folder / name)
         # As on Batocera: run.sh looks for the players' devices in the command line of the program that started it.
-        steps.append((name, f"export SDL_VIDEO_DRIVER=dummy LD_LIBRARY_PATH='{linux(PROJECT / 'strumenti/sdl3-prova')}' MSLUG_SAVES='{at}'\n"
+        steps.append((name, f"export SDL_VIDEO_DRIVER=dummy LD_LIBRARY_PATH='{linux(SDL3)}' MSLUG_SAVES='{at}'\n"
                       f"bash -c 'bash \"$1/run.sh\" \"${{@:4}}\"; exit $?' launch '{UNPACKED}' -p1devicepath /dev/input/event91 "
                       + " ".join(map(str, COMMON + options)) + " 2>&1\necho \"codice $?\""))
     try:

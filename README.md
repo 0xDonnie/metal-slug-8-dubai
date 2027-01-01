@@ -1,3 +1,20 @@
+# Metal Slug 8: Dubai
+
+**Six missions in the Dubai of the future, with new maps, enemies, bosses, voices and songs.**
+
+![Dubai Marina](docs/images/dubai-marina.png)
+
+![The falcon in Downtown](docs/images/dubai-downtown.png)
+
+![Six of the new bosses](docs/images/dubai-boss.png)
+
+Everything needed to build it is here, except the ROM set of Metal Slug 2, which goes into `ROM/mslug2.zip`.
+**How to build and play it: [docs/dubai.md](docs/dubai.md)** (in Italian).
+
+It is built on MS2EX by Andreas711, described below.
+
+---
+
 # MS2EX
 
 **Metal Slug 2, rebuilt from its own ROM as a native PC game.**

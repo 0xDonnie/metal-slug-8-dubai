@@ -10,7 +10,7 @@
 #undef main
 #include "mslug2/runtime/mods.h"
 #ifdef DUBAI_ATTACKS
-#include "../../build/dubai/attack_log.h"
+#include "../dubai/attack_log.h"
 AttackLog attack_log;
 #endif
 

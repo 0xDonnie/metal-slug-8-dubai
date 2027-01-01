@@ -1,4 +1,4 @@
-"""The songs of Metal Slug 8: Dubai. They lie in AI-songs beside the repository, with their number first ("01 Downtown.mp3"),
+"""The songs of Metal Slug 8: Dubai. They lie in AI-songs, beside the repository or else in it, with their number first ("01 Downtown.mp3"),
 or in music/ under their name here. `python tools/dubai/music.py` makes a WAV file for the mod from every one (mp3, m4a, wav, ...):
 the silence at both ends goes, all get the same loudness, and it looks for two places that sound alike, so that a song can go round without a seam.
 build.py then writes the `music` lines of the mod. Without a file the game's own song stays."""
@@ -11,7 +11,8 @@ import numpy as np
 from scipy.io import wavfile
 
 HERE = Path(__file__).resolve().parent / "music"
-SUNO = Path(__file__).resolve().parents[3] / "AI-songs"
+ROOT = Path(__file__).resolve().parents[2]
+SUNO = next((p for p in (ROOT.parent / "AI-songs", ROOT / "AI-songs") if p.is_dir()), ROOT / "AI-songs")
 OUT = Path(__file__).resolve().parents[2] / "build/dubai/music"
 RATE = 32000                                                # enough for a game, and a third less memory
 LOUDNESS = -19.0                                            # dB RMS of the loud half; the original songs leave room for the shots, too

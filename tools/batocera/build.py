@@ -15,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "build-linux"
-ZIG = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "strumenti/zig/ziglang/zig.exe"
+ZIGS = [p / "strumenti/zig/ziglang/zig.exe" for p in (ROOT.parent, ROOT)]       # python -m pip install --target strumenti/zig ziglang==0.17.1
+ZIG = Path(sys.argv[1]) if len(sys.argv) > 1 else next((p for p in ZIGS if p.is_file()), ZIGS[1])
 HEADERS = next(p for p in (ROOT / "build/_deps/sdl3-src/include", ROOT.parent / "MS2EX/build/_deps/sdl3-src/include") if p.is_dir())
 TARGET = ["-target", "x86_64-linux-gnu.2.36", "-mcpu=x86_64_v2"]
 FLAGS = ["-std=c++20", "-O2", "-DNDEBUG", "-ffile-prefix-map=" + str(ROOT) + "=.", "-fno-sanitize=undefined", "-Wno-c++11-narrowing", "-w", "-I", str(ROOT / "include"), "-I", str(HEADERS)]
