@@ -16,7 +16,7 @@ Nel repository c'e' tutto, **tranne la ROM di Metal Slug 2**: va messa in `ROM/m
 | `mods/metal-slug-8-dubai/` | la mod gia' pronta |
 | `tools/batocera/` | il pacchetto per Batocera |
 
-Se accanto al repository c'e' un'altra cartella `AI-songs`, i programmi usano quella: le canzoni nuove vanno copiate anche qui.
+In `AI-songs` sta solo una canzone per ogni luogo o boss, quella che si sente nel gioco. Le versioni scartate non vanno caricate.
 
 ## Ricompilare e giocare
 
