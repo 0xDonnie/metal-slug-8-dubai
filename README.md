@@ -1,5 +1,7 @@
 <div align="center">
 
+**Italiano** | [English](README.en.md)
+
 <img src="docs/images/dubai-logo.png" alt="Metal Slug 8: Dubai" width="560">
 
 # Metal Slug 8: Dubai
@@ -78,14 +80,54 @@ non viene fornita.
 
 ## Marchi e diritti
 
-**Metal Slug 8: Dubai è un progetto amatoriale. Non è fatto, approvato, sponsorizzato o sostenuto da SNK, e non ha alcun legame con SNK.**
+**Metal Slug 8: Dubai è un progetto amatoriale, fatto per passione. Non è un prodotto ufficiale e non ha alcun legame con SNK.**
 
-- *Metal Slug*, *Neo Geo*, i loro nomi e i loro loghi sono marchi di SNK CORPORATION. L'autore di questo progetto **non ne è proprietario** e
-  non rivendica alcun diritto su di essi. Anche il logo qui sopra è una rielaborazione di quello originale.
-- I personaggi, le armi, i soldati, parte dei suoni e il programma originale di *Metal Slug 2* appartengono ai rispettivi proprietari.
-  Alcuni si vedono nelle schermate di questa pagina.
-- I nomi di luoghi, edifici e altri marchi servono solo all'ambientazione. Nessuno dei loro proprietari è coinvolto.
-- La ROM non viene distribuita. Usa solo una copia che hai il diritto di usare.
+### Nessun legame con SNK
+
+Questo progetto non è fatto, commissionato, approvato, autorizzato, sponsorizzato o sostenuto da SNK CORPORATION, né da società collegate
+o da chi ha lavorato ai giochi originali. Il titolo "Metal Slug 8" è un omaggio alla serie: non indica un capitolo ufficiale, non annuncia
+un gioco di SNK e non va confuso con i suoi prodotti presenti o futuri.
+
+### Marchi e loghi
+
+*Metal Slug*, *Neo Geo*, *SNK*, i relativi nomi e i relativi loghi sono marchi dei rispettivi proprietari. L'autore di questo progetto **non
+ne è proprietario**, non ha una licenza per usarli e non rivendica alcun diritto su di essi. Il logo in cima alla pagina è una
+rielaborazione di quello originale: la parte "Metal Slug" resta di chi ne ha i diritti. I marchi compaiono solo per far capire a quale serie
+si ispira il gioco.
+
+### Che cosa appartiene ad altri
+
+I personaggi, le armi, i veicoli, i soldati, le animazioni, parte dei suoni e il programma originale di *Metal Slug 2* appartengono ai
+rispettivi proprietari. Il motore è una traduzione di quel programma e alcuni di questi elementi si vedono nelle schermate. Questo progetto
+non trasferisce a nessuno diritti su quel materiale.
+
+### La ROM non è inclusa
+
+Questo repository non contiene la ROM di *Metal Slug 2* e non spiega dove trovarla. Per favore, non chiederla. Chi vuole giocare deve usare
+una copia che ha il diritto di usare, secondo le leggi del proprio paese.
+
+### Luoghi, persone e fatti
+
+La storia è inventata e ambientata in un futuro di fantasia. Dubai, i suoi quartieri, gli edifici, gli hotel, i mezzi di trasporto e gli altri
+nomi riconoscibili servono solo all'ambientazione. I loro proprietari e gestori, e le autorità locali, non sono coinvolti e non hanno
+approvato il gioco. Ogni somiglianza con persone o fatti reali è casuale. Il gioco non vuole offendere nessun paese, popolo, cultura o
+religione.
+
+### Nessuna garanzia
+
+Il gioco è fornito così com'è, senza garanzie di alcun tipo. Chi lo compila e lo usa lo fa sotto la propria responsabilità.
+
+### Licenza
+
+La [licenza MIT](LICENSE) riguarda il codice di MS2EX e dei suoi collaboratori. Non dà alcun diritto su *Metal Slug*, sulla sua grafica, sulla
+sua musica, sui suoi personaggi o sui suoi marchi.
+
+### Per chi ha dei diritti
+
+Se hai diritti su qualcosa che compare qui e vuoi una correzione o una rimozione, contatta l'autore tramite il profilo GitHub
+[0xDonnie](https://github.com/0xDonnie).
+
+*Queste note spiegano la natura del progetto. Non sono un parere legale.*
 
 ## Crediti
 
@@ -94,8 +136,6 @@ non viene fornita.
 - **Canzoni:** create con l'AI
 - **Motore:** [MS2EX](https://github.com/Andreas711/MS2EX) di Andreas711 e collaboratori, con [licenza MIT](LICENSE). [Documentazione del motore](docs/ms2ex.md)
 - **Metal Slug 2:** SNK, 1998
-
-La licenza MIT vale per il codice di MS2EX. Non dà alcun diritto su *Metal Slug*, sulla sua grafica, sulla sua musica o sui suoi marchi.
 
 <div align="center">
 <img src="docs/images/0xdonnie.gif" alt="0xdonnie" width="320">
